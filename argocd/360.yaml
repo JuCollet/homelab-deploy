@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: "360"
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/JuCollet/homelab-deploy.git
+    targetRevision: main
+    path: prod/360
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: "360"
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
