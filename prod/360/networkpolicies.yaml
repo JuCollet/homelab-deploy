@@ -69,7 +69,7 @@ spec:
   policyTypes:
     - Egress
 ---
-# L'API joint sa base, le DNS du cluster et Google en HTTPS (échange du code, clés de signature).
+# The API reaches its database, the cluster DNS and Google over HTTPS (code exchange, signing keys).
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
