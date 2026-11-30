@@ -20,7 +20,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: web
-          image: ghcr.io/jucollet/360-web:3f97b1543255bb563138416a156fb39abb57cece
+          image: ghcr.io/jucollet/360-web:e82ca8970fdc224aab0a2b63cf5ce3948e5b3a22
           ports:
             - name: http
               containerPort: 8080
