@@ -22,7 +22,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: api
-          image: ghcr.io/jucollet/360-api:dfa880537b1e139f90305de0dd08d813ed478da4
+          image: ghcr.io/jucollet/360-api:fb9ed00816537fc0261a36ea05e8189598399da8
           ports:
             - name: http
               containerPort: 8787
