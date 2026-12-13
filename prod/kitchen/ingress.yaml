@@ -6,7 +6,7 @@ metadata:
 spec:
   ingressClassName: traefik
   rules:
-    - host: kitchen.julco.dev
+    - host: mochi.julco.dev
       http:
         paths:
           - path: /mcp
