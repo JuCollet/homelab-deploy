@@ -50,6 +50,9 @@ spec:
               value: http://gotenberg:3000
             - name: KITCHEN_MCP_ALLOWED_ORIGINS
               value: https://claude.ai
+            # Kitchen user ids allowed to read /api/admin/activity (active-user counts). Not a secret.
+            - name: KITCHEN_ADMIN_USER_IDS
+              value: "01a1f046-82fb-714a-a110-3d81d798b2c1"
           resources:
             requests:
               cpu: 100m
