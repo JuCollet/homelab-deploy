@@ -1,0 +1,75 @@
+# Values for the official Penpot chart (https://github.com/penpot/penpot-helm)
+# This file is excluded from the plain-manifest source in argocd/penpot.yaml.
+
+config:
+  publicUri: "https://penpot.julco.dev"
+  # Invite-only instance: no public sign-up, accounts are created by Julien
+  # (manage.py create-profile) or via team invitations.
+  flags: "disable-registration enable-login-with-password disable-email-verification"
+  telemetryEnabled: false
+
+  existingSecret: penpot-secrets
+  secretKeys:
+    apiSecretKey: PENPOT_SECRET_KEY
+
+  # CloudNativePG cluster defined in db.yaml (credentials in the generated penpot-db-app secret)
+  postgresql:
+    host: penpot-db-rw
+    port: 5432
+    database: penpot
+    existingSecret: penpot-db-app
+    secretKeys:
+      usernameKey: username
+      passwordKey: password
+
+  # Valkey defined in valkey.yaml
+  redis:
+    host: valkey
+    port: 6379
+    database: "0"
+
+  objectsStorage:
+    storageBackend: fs
+
+persistence:
+  assets:
+    enabled: true
+    size: 10Gi
+
+ingress:
+  enabled: true
+  className: traefik
+  hosts:
+    - penpot.julco.dev
+
+backend:
+  resources:
+    requests:
+      cpu: 200m
+      memory: 768Mi
+    limits:
+      memory: 2Gi
+
+frontend:
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      memory: 256Mi
+
+exporter:
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      memory: 1Gi
+
+adminConsole:
+  resources:
+    requests:
+      cpu: 20m
+      memory: 64Mi
+    limits:
+      memory: 256Mi
