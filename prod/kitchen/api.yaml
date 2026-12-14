@@ -22,7 +22,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: api
-          image: ghcr.io/jucollet/kitchen-api:db059633f9b67790e3edb2ca2b23875f5ef349d6
+          image: ghcr.io/jucollet/kitchen-api:f7257722c32c99e8f4065f4acbc274905fc76280
           ports:
             - name: http
               containerPort: 8080
