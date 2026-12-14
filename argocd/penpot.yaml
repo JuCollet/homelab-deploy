@@ -1,0 +1,32 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: penpot
+  namespace: argocd
+spec:
+  project: default
+  sources:
+    # Official Penpot chart, values kept in this repo
+    - repoURL: https://helm.penpot.app
+      chart: penpot
+      targetRevision: 1.17.0
+      helm:
+        releaseName: penpot
+        valueFiles:
+          - $values/prod/penpot/values.yaml
+    # Database, Valkey, secrets and network policies
+    - repoURL: https://github.com/JuCollet/homelab-deploy.git
+      targetRevision: main
+      path: prod/penpot
+      ref: values
+      directory:
+        exclude: values.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: penpot
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
