@@ -20,7 +20,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: web
-          image: ghcr.io/jucollet/kitchen-web:974ebc8e24084f65bfba5aa8a8bd11c6fd9dac14
+          image: ghcr.io/jucollet/kitchen-web:4edad96dc89a0df02715a2806730dabd2f0314e7
           ports:
             - name: http
               containerPort: 8080
