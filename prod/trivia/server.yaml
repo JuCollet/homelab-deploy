@@ -1,0 +1,74 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: trivia-server
+  namespace: trivia
+spec:
+  # Running games live in memory: never more than one instance, even during a rollout
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: trivia-server
+  template:
+    metadata:
+      labels:
+        app: trivia-server
+    spec:
+      enableServiceLinks: false
+      terminationGracePeriodSeconds: 30 # server.shutdown=graceful
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: trivia-server
+          # Built by the CI of JuCollet/trivia-server (Paketo buildpacks, linux/amd64), which updates this tag
+          image: ghcr.io/jucollet/trivia-server:dc9e1b129ac715e59dd04df5bbb15f6f47f2123f
+          ports:
+            - name: http
+              containerPort: 8080
+          envFrom:
+            # ANTHROPIC_API_KEY (trivia-server-sealed.yaml). Optional: without it, the fallback questions are used.
+            - secretRef:
+                name: trivia-server
+                optional: true
+          # Spring Boot enables these probes by itself when it detects Kubernetes
+          startupProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: http
+            periodSeconds: 2
+            failureThreshold: 60
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: http
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: http
+          resources:
+            requests:
+              cpu: 100m
+              memory: 512Mi
+            limits:
+              memory: 1Gi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: trivia-server
+  namespace: trivia
+spec:
+  selector:
+    app: trivia-server
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http

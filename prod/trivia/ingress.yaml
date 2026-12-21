@@ -1,0 +1,20 @@
+# REST and WebSocket (/ws/tv, /ws/player) of the game server. The Cloudflare tunnel sends
+# trivia-api.julco.dev to Traefik, like the other apps.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: trivia-server
+  namespace: trivia
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: trivia-api.julco.dev
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: trivia-server
+                port:
+                  number: 8080
